@@ -83,6 +83,8 @@
   }
 
   function setup() {
+    // A hidden or not yet laid-out window has no size: wait for its resize.
+    if (!innerWidth || !innerHeight) return;
     width = innerWidth;
     height = innerHeight;
     compact = width <= 600;
@@ -182,6 +184,7 @@
   const smooth = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
 
   function draw() {
+    if (!dots.length) return;
     ctx.drawImage(base, 0, 0, width, height);
     const sweep = .53 + .38 * Math.sin(time * .72);
     const band = Math.ceil(canvas.height / 45);
