@@ -29,7 +29,7 @@
   const submit = document.getElementById("submit");
   const skip = document.getElementById("skip-profile");
   const thanks = english ? "beta-thanks.html" : "beta-gracias.html";
-  const from = ["mastodon", "telegram", "x"].includes(params.get("from")) ? params.get("from") : "";
+  const from = ["mastodon", "telegram", "x", "amigos"].includes(params.get("from")) ? params.get("from") : "";
   let country = "";
   try { country = new Intl.Locale(navigator.language).region || ""; } catch (_) {}
   if (!/^[A-Z]{2}$/.test(country)) country = "";
