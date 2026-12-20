@@ -6,7 +6,7 @@
     "details": [
       {
         "appIDs": ["T6RAX52YAC.app.ritvo"],
-        "components": [{"/": "/tele"}]
+        "components": [{"/": "/tele"}, {"/": "/i"}, {"/": "/i/*"}]
       }
     ]
   }
