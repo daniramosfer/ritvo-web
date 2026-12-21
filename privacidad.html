@@ -17,61 +17,56 @@
 
   <h1>Política de privacidad</h1>
   <!-- Pendiente de la revisión jurídica (B-200). -->
-  <p class="meta">En vigor desde el 27 de noviembre de 2026 · Se aplica a Ritvo para iPhone, iPad y Apple TV, a su servidor (api.ritvo.app), a la web de la cuenta y a la inscripción en la beta (ritvo.app).</p>
-
+  <p class="meta">Revisión del 20 de diciembre de 2026 · Ritvo para iPhone, iPad, Mac, Apple TV y Apple Watch, la API y la web de la cuenta.</p>
   <div class="summary">
-    <p><strong>En pocas palabras:</strong> Ritvo no te sigue ni vende datos. Tus listas y gustos se quedan en tu aparato o viajan cifrados, de forma que nosotros no podemos leerlos. Ritvo tiene un servidor propio que da los datos deportivos sin saber quién eres. La <strong>cuenta de Ritvo es opcional</strong>: no pide email, teléfono ni nombre, solo un apodo que inventas, y puedes borrarla cuando quieras desde la app. La versión gratis para iPhone y iPad muestra anuncios <strong>no personalizados</strong> de Google AdMob; con Ritvo Pro no hay anuncios.</p>
+    <p>Ritvo reúne deportes y un reproductor IPTV. No incluye canales. Puedes usarlo sin cuenta. No vendemos tus datos. Con Ritvo PLUS no hay anuncios. Algunos servicios, como Google Cast, funcionan también con Ritvo PLUS.</p>
   </div>
 
-  <h2>Quién es el responsable</h2>
-  <p>Ritvo es una app de Daniel. Para cualquier duda sobre privacidad, escribe a <a href="mailto:soporte@ritvo.app">soporte@ritvo.app</a>.</p>
+  <h2>Responsable y contacto</h2>
+  <p>Daniel es responsable de Ritvo. Escribe a <a href="mailto:soporte@ritvo.app">soporte@ritvo.app</a> para consultas o solicitudes sobre tus datos.</p>
 
-  <h2>Qué es Ritvo</h2>
-  <p>Ritvo es una app de deportes y un reproductor de listas IPTV. <strong>No incluye canales ni emisiones:</strong> reproduce las listas que tú añades, de tu propia suscripción con tu proveedor.</p>
+  <h2>Listas, radio y cámara</h2>
+  <p>Ritvo guarda en el aparato las listas, la guía, el historial de canales, tus preferencias y cachés de imágenes y vídeo. Guarda las credenciales de acceso en el Llavero. Al cargar una lista, la guía, una emisión de TV o radio o sus imágenes, el aparato contacta con tu proveedor y las direcciones de la lista. Estos servidores ven tu IP y las peticiones, que pueden llevar credenciales. Si usan HTTP en vez de HTTPS, los datos viajan sin cifrar.</p>
+  <p>La cámara sirve para leer el marcador de una tele, escanear un QR o importar una lista. Las imágenes y capturas de importación se leen en el aparato. Al compartir una captura con Ritvo, el borrador se guarda temporalmente en el Llavero compartido. Al confirmar, los datos de conexión se envían al proveedor.</p>
+  <p>La sincronización con iCloud usa la base privada de Apple para guardar cifradas las listas y preferencias compatibles. Sin cuenta de Ritvo puedes cambiarla en Ajustes › Privacidad. Para eliminar los datos de iCloud, usa los ajustes de tu cuenta de Apple. Puedes quitar listas y borrar el historial de canales en la app.</p>
 
-  <h2>Lo que se queda en tu aparato</h2>
-  <ul>
-    <li><strong>Tus listas IPTV</strong> (dirección, canales, categorías y PIN). El usuario y la contraseña de cada lista se guardan en el Llavero del aparato.</li>
-    <li><strong>Tus gustos:</strong> canales favoritos, equipos y competiciones que sigues, historial de canales y ajustes.</li>
-    <li><strong>Copias temporales:</strong> imágenes (escudos, logos, carátulas de programas) y, si usas el colchón de directo, unos minutos del canal que estás viendo. Se borran solas.</li>
-    <li><strong>Informes de fallos y rendimiento:</strong> cuando la app se cierra de golpe o va lenta, el sistema (MetricKit, en iPhone y iPad) o la propia app (en Apple TV) deja un informe técnico. Contiene datos de la app y del aparato (versión, sistema, memoria, dónde falló el código), no datos personales. Se guarda solo en tu aparato; puedes verlo y borrarlo en Ajustes › Diagnóstico, y solo nos llega si tú decides compartirlo.</li>
-  </ul>
+  <h2>Cuenta y pantallas</h2>
+  <p>La cuenta opcional usa un apodo y llaves de acceso. El servidor guarda identificadores de cuenta y aparatos, plataforma, claves públicas, nombres de aparatos cifrados, huellas de acceso, datos de recuperación protegidos, tokens de avisos y última actividad. Las listas, favoritos y ajustes sincronizados van en una caja cifrada de extremo a extremo que Ritvo no puede abrir. La red local permite enlazar pantallas. Con Ritvo Connect, el servidor también gestiona qué aparatos están conectados y retransmite el estado y las órdenes de reproducción cifrados.</p>
+  <p>En Ajustes › Cuenta puedes quitar aparatos o borrar la cuenta. También puedes borrarla en la web de la cuenta. Si lo pides desde el Apple TV, confirma en el iPhone o iPad. El servidor elimina las cuentas tras 18 meses de inactividad. Reserva el apodo 30 días y conserva una marca de borrado con huellas durante 35 días para evitar restauraciones. Las copias de la cuenta rotan a los 30 días. Borrarla no cancela Ritvo PLUS ni borra los datos locales o de iCloud.</p>
 
-  <h2>Lo que sale de tu aparato, y adónde</h2>
-  <table>
-    <thead><tr><th>Destino</th><th>Qué se envía</th><th>Para qué</th></tr></thead>
-    <tbody>
-      <tr><td>El servidor de tu proveedor IPTV</td><td>Tu usuario y contraseña de esa lista y las peticiones de canales y guía</td><td>Descargar tu lista y reproducir tus canales. Va directo a tu proveedor; no pasa por ningún servidor de Ritvo.</td></tr>
-      <tr><td>El servidor de Ritvo (api.ritvo.app, tras Cloudflare)</td><td>Peticiones de resultados, fichas, clasificaciones y búsquedas de equipos, sin ningún dato tuyo. Para las carátulas de la guía: el título, la cadena y el episodio de los programas de tu guía, sin decir quién eres ni qué lista usas</td><td>Darte los datos deportivos, que obtiene de nuestro proveedor (API-Sports), y las carátulas de los programas. Tu dirección IP solo se usa en memoria para limitar abusos y no la guardamos en la base de datos; los registros técnicos del servidor y de Cloudflare pueden incluirla unos días.</td></tr>
-      <tr><td>API-Sports (media.api-sports.io)</td><td>Peticiones de escudos de equipos, sin ningún dato tuyo</td><td>Mostrar los escudos. Como cualquier web que sirve imágenes, ve tu dirección IP.</td></tr>
-      <tr><td>YouTube</td><td>Peticiones de miniaturas; al tocar un resumen, se abre YouTube</td><td>Los resúmenes oficiales de las competiciones. Lo que hagas en YouTube se rige por la política de Google.</td></tr>
-      <tr><td>Tu iCloud privado (Apple)</td><td>Tus listas, favoritos, seguidos y algunos ajustes, cifrados</td><td>Tenerlos en tus otros aparatos. Se puede desactivar en Ajustes › iCloud. Nosotros no podemos leerlos.</td></tr>
-      <tr><td>Google (AdMob y su herramienta de consentimiento), solo sin Ritvo Pro, en iPhone y iPad</td><td>Tu dirección IP (y, de ella, una ubicación aproximada), datos técnicos del aparato y de la app, qué anuncios se muestran y si los tocas, y diagnóstico de su SDK. Nada de lo que ves, sigues o reproduces en Ritvo</td><td>Mostrar anuncios no personalizados, medirlos y evitar el fraude, y recordar tu elección de consentimiento. Google actúa según su <a href="https://policies.google.com/privacy">política de privacidad</a> y explica <a href="https://policies.google.com/technologies/partner-sites">cómo usa los datos de las apps que usan sus servicios</a>.</td></tr>
-      <tr><td>Apple (avisos)</td><td>Si tienes cuenta: el token de avisos de cada aparato, que guarda nuestro servidor. Si activas los avisos de partidos: el registro del aparato que se explica en «Notificaciones». Si sigues un partido en una Live Activity: el canal de difusión del partido, sin ningún token tuyo</td><td>Avisarte de accesos a tu cuenta y de los goles, tarjetas y resultados de lo que sigues, y actualizar el marcador en la pantalla de bloqueo.</td></tr>
-      <tr><td>Tu red local</td><td>El estado del partido entre tu iPhone y tu Apple TV</td><td>Seguir un partido en los dos a la vez. No sale de casa.</td></tr>
-    </tbody>
-  </table>
+  <h2>Invitaciones y Ritvo PLUS</h2>
+  <p>Quien recibe tu enlace ve tu apodo. En la dirección de invitación va después de # y la página no lo envía al servidor web ni a la App Store. Al comprobarlo o aceptarlo en la app, Ritvo consulta el apodo y puede guardar un identificador aleatorio, origen, fechas, la cuenta que invita y la invitada si se vincula. Las invitaciones sin cuenta invitada y sin bloquear caducan tras dos años sin cambios. Al borrar una cuenta se eliminan sus invitaciones asociadas.</p>
+  <p>Apple gestiona el cobro y la renovación mediante StoreKit. Puedes cancelar en Suscripciones de tu cuenta de Apple. La app verifica la suscripción y puede asociar a la compra el identificador de la invitación. Si usas Lio en línea con Ritvo PLUS, la app puede enviar al servidor de Ritvo la transacción firmada de Apple para validar el acceso. Incluye datos como el producto, identificadores y fechas de la compra. Ritvo no recibe los datos de tu tarjeta.</p>
+  <p>La prueba de 15 días de Ritvo PLUS no pide compra ni cuenta. Su fecha de inicio se guarda en el Llavero del aparato y, si sincronizas, cifrada en tu iCloud o en tu cuenta de Ritvo. El servidor recibe esa fecha, la firma y no la conserva.</p>
 
-  <h2>La cuenta de Ritvo (opcional)</h2>
-  <p>Sirve para tener tus listas, favoritos y ajustes en todos tus aparatos, también en Android. Sin cuenta, Ritvo funciona igual en cada aparato.</p>
-  <ul>
-    <li><strong>Lo que guardamos:</strong> tu apodo; por cada aparato, un identificador aleatorio, su clave pública, su nombre (cifrado), el hash de su token de acceso, su token de avisos de Apple y la fecha de su último uso; las claves públicas de tus llaves de acceso (passkeys), y tu <strong>caja cifrada</strong> con listas, favoritos y ajustes.</li>
-    <li><strong>Cifrado de extremo a extremo:</strong> la caja se cifra en tus aparatos con una clave que solo tienen ellos. Nosotros guardamos bultos que no podemos abrir: no vemos tus listas, ni sus contraseñas, ni qué canales ves.</li>
-    <li><strong>Lo que no guardamos:</strong> email, teléfono, nombre, fecha de nacimiento, ubicación, historial de lo que ves, identificador de publicidad ni tu dirección IP en la base de datos.</li>
-    <li><strong>Cuánto tiempo:</strong> mientras la uses. Si ningún aparato se conecta en <strong>18 meses</strong>, se borra entera. El apodo de una cuenta borrada queda reservado 30 días (solo guardamos su hash) para que nadie se haga pasar por ella.</li>
-    <li><strong>Borrarla:</strong> desde la app, en cualquier aparato (Ajustes › Cuenta › Borrar la cuenta), o desde la web de la cuenta con tu passkey. Se borra en el acto. Las copias de seguridad de la cuenta se guardan aparte y duran <strong>30 días</strong>; si alguna vez hubiera que restaurar una, las cuentas borradas se vuelven a borrar.</li>
-    <li><strong>Base legal:</strong> la ejecución del servicio que pides al crear la cuenta.</li>
-  </ul>
+  <h2>Deportes y guía</h2>
+  <p>La API de Ritvo recibe consultas de partidos, clasificaciones y búsquedas de equipos. La caché de búsquedas usa el texto normalizado como clave, con una hora de validez. Obtiene los datos deportivos de API-Sports. Para buscar portadas recibe título, cadena, idioma, episodio e icono público admitido de la guía. Los servidores de imágenes, como API-Sports para los escudos, ven tu IP. YouTube puede recibir peticiones de miniaturas y de vídeos al abrir resúmenes. Los enlaces externos se rigen por la política del destino.</p>
 
-  <h2>Sugerencias y problemas</h2>
-  <p>Desde Ajustes › Ayuda puedes proponer ideas, votar las de otros y contarnos problemas. Es voluntario y no pide nombre ni correo.</p>
-  <ul>
-    <li><strong>Lo que guardamos:</strong> lo que escribes; en los problemas, dónde pasa (tipo de aparato, modelo, sistema y versión de Ritvo) y desde qué aparato lo envías; la categoría; la conversación con nosotros; la captura y el informe técnico solo si los añades (versión, aparato, sistema y últimos fallos, nunca tus listas, canales ni contraseñas), y el token de avisos de Apple solo si pides que te avisemos de la respuesta. Para saber qué envíos y votos son tuyos usamos una llave aleatoria de tu aparato (guardamos su huella) o, si tienes cuenta de Ritvo, el identificador de la cuenta.</li>
-    <li><strong>Lo que es público:</strong> solo las sugerencias que aprobamos, a veces con el texto retocado, y su número de votos. Nunca quién la envió ni quién votó. Los problemas nunca son públicos.</li>
-    <li><strong>Lo que no guardamos:</strong> nombre, correo, teléfono, dirección IP (solo se usa en memoria para limitar abusos), identificador de publicidad ni tus listas.</li>
-    <li><strong>Cuánto tiempo:</strong> las sugerencias publicadas, mientras lo estén; las no publicadas, 90 días; los problemas, 180 días desde que se cierran, y su captura e informe, 30 días desde que se cierran. Puedes borrar cualquier envío tuyo en el acto desde «Mis envíos»; si es una sugerencia publicada, se queda sin tu autoría porque los votos son de otros. Al borrar la cuenta de Ritvo se borran sus envíos y votos.</li>
-    <li><strong>Base legal:</strong> tu consentimiento al enviar, y nuestro interés legítimo en mejorar Ritvo y atender lo que nos cuentas.</li>
-  </ul>
+  <h2>Avisos y actividades en vivo</h2>
+  <p>Hay recordatorios locales y avisos de seguridad de cuenta mediante Apple. Al activar avisos de partidos, incluso sin cuenta, el servidor registra un identificador aleatorio, huella de autenticación, tipo de aparato, tokens de Apple, equipos, competiciones y partidos seguidos, preferencias de avisos, resultados ocultos y retraso. Las actividades en vivo usan canales de difusión o tokens individuales de Apple.</p>
+  <p>Para coordinar avisos entre pantallas puede usar huellas de cuenta y sesión, y durante un máximo de tres horas por actualización, el partido en pantalla, la pausa y el retraso. Desactiva los avisos de partidos en Ajustes › Avisos y abre Ritvo con conexión para pedir la baja. El registro caduca tras 60 días sin actualizaciones.</p>
+
+  <h2>Lio</h2>
+  <p>Ritvo puede comprobar si hay ayuda en línea sin enviar tu pregunta. Solo con tu permiso, el servidor recibe la pregunta, hasta seis mensajes anteriores, idioma, fecha, zona horaria, equipos seguidos, preferencias y partidos con resultados ocultos, partido en pantalla y estado de Ritvo PLUS. Para responder, envía a Anthropic (Claude) la pregunta, el contexto necesario y datos deportivos. Omite el historial cuando hay resultados protegidos. La transacción de Apple y los tokens de autenticación no se envían a Anthropic.</p>
+  <p>La app filtra datos de listas conocidos, pero evita escribir contraseñas o datos privados. Ritvo procesa la conversación en memoria. <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">Anthropic</a> normalmente elimina las entradas y respuestas de su API en 30 días, con excepciones contractuales, legales y de seguridad. Puedes retirar el permiso en Ajustes › Privacidad › Lio con IA.</p>
+  <p>Para limitar abusos, Lio guarda contadores diarios con huellas de aparato o red (IP) hasta 48 horas, identificadores de uso hasta 180 días desde el último uso y totales mensuales de consumo y coste hasta 80 días desde la actualización.</p>
+
+  <h2>Apple Watch y Salud</h2>
+  <p>El iPhone y el reloj intercambian partidos, preferencias de resultados y avisos, retraso de imagen, órdenes de Connect y el ajuste de pulso. Con permiso de Salud, tanto el Apple Watch como el iPhone pueden leer localmente el pulso medido por el reloj para mostrarlo junto a los eventos de un partido. Ritvo no escribe en Salud ni envía esas lecturas a su servidor, a Lio o a la publicidad. Si compartes la tarjeta del partido, la imagen puede incluir tu pulso. Puedes apagar la función en Ajustes › Privacidad o en el reloj y retirar el acceso en Salud.</p>
+
+  <h2>Chromecast</h2>
+  <p>En iPhone y iPad, el SDK de Google Cast se inicia al arrancar Ritvo, también con Ritvo PLUS. Google puede recibir diagnósticos y datos de rendimiento, ubicación aproximada y, según la configuración y el uso, identificadores e interacciones con el selector y los controles. La búsqueda de receptores en la red local empieza al usar el botón de envío.</p>
+  <p>Al enviar una emisión, el receptor recibe la dirección del vídeo, que puede incluir usuario y contraseña, y datos como título, grupo, calidad, logo y cabeceras de reproducción. El Chromecast conecta con tu proveedor. Usa solo receptores de confianza.</p>
+
+  <h2>Anuncios y consentimiento</h2>
+  <p>En la versión gratuita para iPhone y iPad se pueden mostrar anuncios nativos de Google AdMob. Ritvo consulta a Google UMP, muestra el formulario de consentimiento cuando corresponde y solo pide anuncios si UMP lo permite. Puedes revisar tu elección en Ajustes › Privacidad › Opciones de privacidad de los anuncios cuando esté disponible. Si deniegas el consentimiento, pueden mostrarse anuncios limitados.</p>
+  <p>Pedimos anuncios no personalizados. Ritvo no solicita permiso de rastreo. Desactiva la personalización, la recogida de ubicación del aparato por AdMob y el identificador propio del editor. Google puede recibir IP, ubicación aproximada, identificadores y datos técnicos del aparato y la app, sección publicitaria, interacciones con anuncios, fallos y rendimiento para servirlos, medirlos y evitar fraude. Ritvo no añade listas, canales, partidos ni datos de Salud a la petición. Consulta <a href="https://policies.google.com/technologies/partner-sites">cómo usa Google los datos</a> y su <a href="https://policies.google.com/privacy">política</a>.</p>
+  <p>Para denunciar un anuncio inapropiado puedes usar AdChoices si está disponible o «Denunciar anuncio». Si confirmas, la referencia del anuncio y los datos técnicos del aparato llegan a Ritvo como un problema privado. En Apple TV y Apple Watch no se muestran anuncios.</p>
+
+  <h2>Cuéntanos e informes de fallos</h2>
+  <p>En Ajustes › Ayuda › Cuéntanos puedes enviar ideas o problemas en privado. Guardamos mensajes, categoría, estado, datos de aparato, sistema y versión, el identificador de cuenta o la huella de una llave local y, si lo eliges, captura, informe técnico y token de avisos de respuesta. El informe puede estar preseleccionado e incluir fallos, rendimiento y diagnósticos de conexión. Revisa los adjuntos antes de enviar. El equipo puede usar herramientas de asistencia como Claude Code para analizarlos.</p>
+  <p>Puedes borrar un envío en Tus mensajes. Las ideas se conservan hasta que las borres o, si se rechazan o repiten, hasta 90 días desde su cierre. Los problemas cerrados se eliminan a los 180 días y los adjuntos a los 30 días del cierre. Al eliminar la cuenta se retiran también sus envíos y votos antiguos en la limpieza del servicio. Las copias de seguridad pueden conservar datos hasta su rotación.</p>
+  <p>Los informes propios de fallos y rendimiento se guardan en el aparato y llegan a Ritvo si los compartes o adjuntas. Puedes consultarlos en Ajustes › Privacidad › Informes de fallos o, en Apple TV, Ajustes › Acerca de › Informes de fallos. Apple también puede compartir diagnósticos según tus ajustes de análisis. Los SDK de Google tienen sus propios diagnósticos.</p>
 
   <h2 id="beta">Inscripción en la beta</h2>
   <p>En <a href="beta.html">ritvo.app/beta.html</a> puedes apuntarte para probar Ritvo en TestFlight antes de que salga. Es voluntario y lo único obligatorio es el correo y en qué aparatos la usarías. Es lo único de Ritvo que pide un dato que te identifica.</p>
@@ -84,58 +79,9 @@
     <li><strong>Base legal:</strong> tu consentimiento, que das al marcar la casilla y puedes retirar cuando quieras.</li>
   </ul>
 
-  <h2>Cámara</h2>
-  <p>Si escaneas la tele para sincronizar un partido, la cámara lee el reloj del marcador. Las imágenes se procesan en el aparato y no se guardan ni se envían.</p>
-
-  <h2>Notificaciones</h2>
-  <p>Los recordatorios antes de un partido se programan en tu aparato. Los avisos de seguridad de tu cuenta (por ejemplo, «alguien quiere entrar en tu cuenta») llegan a través de Apple con el token de avisos de cada aparato. Las Live Activities del marcador se actualizan por un canal de difusión de Apple, sin ningún dato tuyo.</p>
-  <p><strong>Avisos de partidos</strong> (goles, tarjetas, descanso, final y alineaciones). Si los activas, tu aparato se registra en nuestro servidor, sin cuenta ni datos personales. Guardamos:</p>
-  <ul>
-    <li>un identificador aleatorio que crea la app (nunca el de publicidad) y el hash de un secreto para que solo tu aparato cambie su registro;</li>
-    <li>el token de avisos de Apple y, si dejas que el partido de tu equipo aparezca solo en la pantalla de bloqueo, el token de inicio de las Live Activities;</li>
-    <li>qué equipos, competiciones y partidos sigues y qué avisos quieres de cada uno, si ocultas los resultados («Sin spoilers») y el retraso de los avisos;</li>
-    <li>el partido que estás viendo y cuánto va por detrás tu imagen, como mucho 3 horas, para no avisarte antes de verlo.</li>
-  </ul>
-  <p>No guardamos tu nombre, correo, dirección IP, idioma, listas ni historial. El registro se borra si apagas los avisos o quitas el permiso, y a los 60 días sin que la app se conecte. Base legal: la ejecución del servicio que pides al activar los avisos.</p>
-
-  <h2>Ritvo Pro</h2>
-  <p>La suscripción la gestiona Apple con tu Apple ID. Ritvo solo recibe en tu aparato la confirmación de Apple de que eres Pro; nunca vemos tus datos de pago. Puedes cancelarla en los ajustes de tu Apple ID, en Suscripciones.</p>
-
-  <h2>Anuncios</h2>
-  <p>La versión gratis de Ritvo para iPhone y iPad muestra anuncios discretos de <strong>Google AdMob</strong>: uno en la ficha de cada partido y una tarjeta, rotulada «Anuncio», cada varias filas de Partidos. Nunca en el reproductor, en un canal en directo ni sobre el vídeo. En el Apple TV no hay anuncios.</p>
-  <ul>
-    <li><strong>Siempre no personalizados.</strong> Pedimos a Google que no personalice ningún anuncio. Ritvo no te pide permiso para rastrearte (App Tracking Transparency), así que no tiene acceso al identificador de publicidad de tu aparato y no te sigue entre apps ni webs. También desactivamos que el SDK use la ubicación del aparato y el identificador propio de la app para anuncios.</li>
-    <li><strong>Consentimiento.</strong> En el Espacio Económico Europeo, el Reino Unido y Suiza, antes del primer anuncio verás el mensaje de consentimiento de Google. Puedes aceptar o no: si no aceptas, puedes seguir viendo anuncios limitados. Puedes cambiar tu elección cuando quieras en Ajustes › Publicidad › Opciones de privacidad de los anuncios.</li>
-    <li><strong>Lo que recibe Google</strong> está en la tabla de arriba. Ritvo no le envía nada propio (ni tus listas, ni tus canales, ni los partidos que sigues).</li>
-    <li><strong>Con Ritvo Pro</strong> no hay anuncios y no se inicia ninguno de los SDK de Google.</li>
-  </ul>
-
-  <h2>Enlaces a otros servicios</h2>
-  <p>«Dónde verlo» puede enlazar a la web de un servicio de televisión, a veces con un código de afiliado de Ritvo. El enlace no envía datos tuyos; lo que hagas en esa web se rige por su política.</p>
-
-  <h2>Lo que no hacemos</h2>
-  <ul>
-    <li>No vendemos datos. El único tercero que recibe datos para la publicidad es Google, como se explica en «Anuncios».</li>
-    <li>No usamos herramientas de analítica ni de seguimiento, y no hay anuncios personalizados.</li>
-    <li>La app no pide datos que te identifiquen, tampoco a menores: la cuenta es opcional y solo usa un apodo. El correo solo se pide si te apuntas a la beta.</li>
-  </ul>
-
-  <h2>Quién nos ayuda</h2>
-  <ul>
-    <li><strong>Contabo GmbH (Alemania, Unión Europea) y Cloudflare:</strong> Contabo aloja el servidor de api.ritvo.app en la Unión Europea, y Cloudflare lo protege. Cloudflare ve las direcciones IP y las rutas, no el contenido cifrado de las cuentas.</li>
-    <li><strong>API-Sports:</strong> nos vende los datos deportivos. Nuestro servidor se los pide sin datos tuyos.</li>
-    <li><strong>Apple:</strong> iCloud, avisos, la compra de Ritvo Pro y TestFlight (la beta). <strong>Google:</strong> anuncios de la versión gratis.</li>
-  </ul>
-  <p>Si una autoridad nos pidiera datos de una cuenta, solo podríamos entregar lo que guardamos (arriba), nunca el contenido de tu caja, que no podemos abrir.</p>
-
-  <h2>Informes que compartes con Apple</h2>
-  <p>Si en los ajustes de tu aparato tienes activado «Compartir con desarrolladores», Apple puede enviarnos informes de fallos anónimos. Lo decides tú en Ajustes › Privacidad y seguridad › Análisis y mejoras.</p>
-
-  <h2>Tus derechos</h2>
-  <p>Sin cuenta, no guardamos datos tuyos y no hay nada nuestro que consultar, corregir o borrar (salvo tu inscripción en la beta, si te apuntaste: escríbenos y la consultas, corriges o borras). Con cuenta, puedes ver y quitar tus aparatos en Ajustes › Cuenta y borrar la cuenta entera en el acto; para cualquier otra petición de acceso, rectificación, portabilidad u oposición, escríbenos. Sobre los datos de los anuncios, puedes cambiar tu consentimiento en Ajustes › Publicidad y ejercer tus derechos ante Google desde su <a href="https://policies.google.com/privacy">política de privacidad</a>. Para borrar todo lo de Ritvo de tus aparatos, elimina la app y, si usas iCloud, sus datos en los ajustes de iCloud de tu Apple ID. Si tienes una duda o una queja, escríbenos a <a href="mailto:soporte@ritvo.app">soporte@ritvo.app</a>. También puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es">aepd.es</a>).</p>
-
-  <h2>Cambios</h2>
-  <p>Si cambia lo que hace Ritvo con los datos, actualizaremos esta página y su fecha antes de publicar la versión que lo cambie.</p>
+  <h2>Infraestructura, bases y derechos</h2>
+  <p>Contabo aloja la API en la UE y Cloudflare la protege. Los servicios de red ven IP y rutas, que pueden aparecer en registros técnicos. Para verificar la app podemos usar App Attest de Apple y guardar claves públicas e identificadores hasta 180 días desde su alta o renovación. Algunos proveedores pueden procesar datos fuera de tu país.</p>
+  <p>Tratamos los datos para prestar los servicios que pides, con tu consentimiento para las funciones opcionales que lo solicitan y por nuestro interés legítimo en proteger y mantener el servicio. Puedes retirar tu consentimiento, pedir acceso, rectificación, borrado, limitación o portabilidad y oponerte al tratamiento en <a href="mailto:soporte@ritvo.app">soporte@ritvo.app</a>. Puedes reclamar ante tu autoridad de protección de datos, incluida la <a href="https://www.aepd.es">AEPD</a>. Actualizaremos esta política cuando cambie el tratamiento.</p>
 
   <footer>Ritvo · <a href="soporte.html">Soporte</a> · <a href="privacy.html" hreflang="en">Privacy policy in English</a></footer>
 </main>
