@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#07060b">
+<meta name="color-scheme" content="dark">
+<title>Marcador de fútbol con retardo configurable · Ritvo</title>
+<meta name="description" content="Lleva el resultado a mano. Elige cuántos segundos deben pasar entre pulsar el botón de gol y que cambie el marcador.">
+<link rel="canonical" href="https://ritvo.app/marcador-con-retardo.html">
+<link rel="alternate" hreflang="es" href="https://ritvo.app/marcador-con-retardo.html">
+<link rel="alternate" hreflang="en" href="https://ritvo.app/delayed-scoreboard.html">
+<link rel="stylesheet" href="sala/base.css">
+<link rel="stylesheet" href="sala/guias.css">
+<link rel="icon" href="beta-assets/app-icon-192.png">
+<meta property="og:title" content="Marcador de fútbol con retardo configurable · Ritvo">
+<meta property="og:description" content="Lleva el resultado a mano. Elige cuántos segundos deben pasar entre pulsar el botón de gol y que cambie el marcador.">
+<meta property="og:url" content="https://ritvo.app/marcador-con-retardo.html">
+<meta property="og:image" content="https://ritvo.app/beta-assets/og-home.jpg">
+<meta property="og:type" content="website">
+<script defer src="tools.js"></script>
+<!--datos--><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ritvo.app/#org", "name": "Ritvo", "url": "https://ritvo.app/", "logo": "https://ritvo.app/beta-assets/app-icon-192.png"}, {"@type": "WebPage", "@id": "https://ritvo.app/marcador-con-retardo.html", "name": "Marcador de fútbol con retardo configurable", "inLanguage": "es", "dateModified": "2026-12-23", "about": {"@id": "https://ritvo.app/#app"}, "publisher": {"@id": "https://ritvo.app/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ritvo", "item": "https://ritvo.app/"}, {"@type": "ListItem", "position": 2, "name": "Marcador de fútbol con retardo configurable", "item": "https://ritvo.app/marcador-con-retardo.html"}]}]}</script><!--/datos-->
+</head>
+<body class="tools">
+<a class="salto" href="#main">Saltar al contenido</a>
+<header class="barra"><a class="marca" href="./" aria-label="Ritvo">ri<b>tv</b>o<b>.</b></a>
+<nav><a href="#more">Guías y herramientas</a>
+<a href="delayed-scoreboard.html" hreflang="en" lang="en">English</a>
+<a class="boton" href="beta.html?via=score">Probar la beta</a></nav>
+</header>
+<main id="main">
+<section class="intro">
+<div><h1>Marcador con <span>retardo.</span></h1>
+<p class="summary">Lleva el resultado a mano. Elige cuántos segundos deben pasar entre pulsar el botón de gol y que cambie el marcador.</p></div>
+<div class="console">
+<noscript>Activa JavaScript para usar esta herramienta.</noscript>
+<div class="display"><strong id="score" aria-live="polite">0 – 0</strong></div>
+<div class="row"><button class="primary" data-team="0">+1 Local</button><button class="primary" data-team="1">+1 Visitante</button></div>
+<div class="display">
+<label for="delay">Retardo en segundos</label>
+<strong id="value">10 s</strong>
+<div class="tuner"><input type="range" id="delay" min="0" max="180" step="0.1" value="10"></div>
+<div class="ticks" aria-hidden="true"><span>0</span><span>45</span><span>90</span><span>135</span><span>180</span></div>
+</div>
+<div class="row"><button id="undo">Cancelar último</button><button id="reset">Reiniciar</button></div>
+<p id="feedback" class="feedback" role="status"></p>
+</div>
+</section>
+<section class="reading"><h2>Una segunda pantalla</h2>
+<div><p>Si alguien sigue el partido por radio y la imagen llega 15 segundos más tarde, ajusta el retardo a 15. Cada gol que esa persona marque aquí aparecerá en la pantalla cuando se cumpla el plazo.</p></div></section>
+<section class="reading"><h2>Si se anula un gol</h2>
+<div><p>Pulsa <strong>Cancelar último</strong> antes de que se muestre. Mientras haya goles pendientes, el retardo queda fijo. Reiniciar borra tanto el resultado como los goles en espera.</p></div></section>
+<section class="reading"><h2>Durante el partido</h2>
+<div><p>No hay datos automáticos ni conexión entre dispositivos. Mantén esta pestaña visible para que el navegador no suspenda el reloj. Si recargas, el marcador vuelve a cero.</p></div></section>
+
+<section class="invite"><div><h2>Prueba Ritvo en TestFlight</h2>
+<p>Sigue a tus equipos y encuentra los partidos en tu propia lista IPTV. Ritvo no incluye canales ni emisiones.</p></div>
+<a class="boton" href="beta.html?via=score">Apúntate a la beta</a></section>
+<nav class="related" id="more" aria-label="Guías y herramientas">
+<a href="reproductor-iptv-iphone-apple-tv.html">Reproductor IPTV para iPhone y Apple TV</a>
+<a href="validar-lista-m3u.html">Comprobar una lista M3U</a>
+<a href="ver-varios-partidos-apple-tv.html">Ver varios partidos en Apple TV</a>
+<a href="evitar-spoilers-futbol.html">Evitar spoilers al ver fútbol</a>
+<a href="alternativas-uhf-iptvx-tivimate.html">Alternativas a UHF, IPTVX y TiviMate</a>
+</nav>
+</main>
+<footer class="final-pagina"><nav aria-label="Pie de página"><a href="./">Ritvo</a><a href="soporte.html">Soporte</a><a href="privacidad.html">Privacidad</a></nav><p>Ritvo no incluye canales, listas ni emisiones.</p></footer>
+</body>
+</html>

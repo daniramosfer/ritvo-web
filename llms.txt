@@ -1,0 +1,38 @@
+# Ritvo
+
+> Ritvo is an IPTV player for iPhone, iPad, Mac and Apple TV made for watching sport: add your M3U or Xtream list, pick a match and it finds the channel showing it in your guide. It includes no channels.
+
+- What it is: an IPTV player built around live sport (football and basketball), for people who already have a lawful IPTV service. Ritvo doesn't include, sell or recommend channels, playlists or broadcasts.
+- What sets it apart: you start from the match, not from the channel list. Ritvo searches the TV guide (EPG) of your own lists for the channel showing it and opens it with one tap.
+- Sport: fixtures, live scores, statistics, line-ups and tables; teams and competitions you follow; alerts for kick-off, goals, cards, half-time, full time and line-ups; Live Activities on the Lock Screen; widgets.
+- Spoiler-free mode: scores stay hidden until you ask for them, in alerts too.
+- Synced live: IPTV runs behind; Ritvo tries to match scores and statistics to your picture. Timing depends on the feed.
+- Player: M3U and Xtream Codes with EPG, catch-up if the provider keeps it, several qualities of each channel, Picture in Picture, AirPlay, categories locked with a PIN.
+- Your lists travel between iPhone, iPad and Apple TV through your private iCloud, encrypted.
+- Devices: iPhone and iPad (iOS 26, iPadOS 26), Mac, Apple TV (tvOS 26) and Apple Watch (watchOS 26).
+- Ritvo PLUS (subscription): Multiview of up to four channels if the provider allows the connections, goals from other matches in a muted window, pausing live TV, unlimited lists, no ads, sending a match to another device, Siri.
+- Price: It is in beta now and free, with everything open. The App Store will have a free version, with one list, and Ritvo PLUS by subscription.
+- Not the best fit for: large film and series libraries, or Plex, Jellyfin and Emby servers. UHF or IPTVX suit those better.
+- Languages: Spanish and English.
+- Status: In public beta (TestFlight) for iPhone, iPad and Apple TV; join at https://ritvo.app/beta-en.html. App Store release coming soon.
+- Not to be confused with "Ritvo - Note & Photo Puzzle", a puzzle game by another developer.
+
+## Pages
+
+- [Ritvo](https://ritvo.app/beta-en.html): what the app does.
+- [IPTV player for iPhone and Apple TV: how to choose](https://ritvo.app/iptv-player-iphone-apple-tv.html): how to choose, comparison table and common questions.
+- [Alternatives to UHF, IPTVX and TiviMate](https://ritvo.app/uhf-iptvx-tivimate-alternatives.html): which player fits which use.
+- [Watch multiple games at once on Apple TV](https://ritvo.app/watch-multiple-games-apple-tv.html)
+- [Avoid football spoilers when streaming](https://ritvo.app/avoid-football-spoilers.html)
+- [Check an M3U playlist](https://ritvo.app/check-m3u-playlist.html): free tool; nothing is uploaded.
+- [Support](https://ritvo.app/support.html) · [Privacy](https://ritvo.app/privacy.html)
+
+## En español
+
+> Ritvo es un reproductor IPTV para iPhone, iPad, Mac y Apple TV hecho para ver deporte: añades tu lista M3U o Xtream, eliges un partido y encuentra el canal que lo emite en tu guía. No incluye canales.
+
+- [Ritvo](https://ritvo.app/): qué hace la app.
+- [Reproductor IPTV para iPhone y Apple TV: cómo elegir](https://ritvo.app/reproductor-iptv-iphone-apple-tv.html): cómo elegir, comparativa y preguntas frecuentes.
+- [Alternativas a UHF, IPTVX y TiviMate](https://ritvo.app/alternativas-uhf-iptvx-tivimate.html)
+- [Ver varios partidos en Apple TV](https://ritvo.app/ver-varios-partidos-apple-tv.html)
+- [Evitar spoilers al ver fútbol](https://ritvo.app/evitar-spoilers-futbol.html)

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#07060b">
+<meta name="color-scheme" content="dark">
+<title>Validar una lista M3U online sin subirla · Ritvo</title>
+<meta name="description" content="Revisa la estructura de tu lista IPTV gratis. El análisis se hace en este navegador, sin subir el texto ni abrir los enlaces de los canales.">
+<link rel="canonical" href="https://ritvo.app/validar-lista-m3u.html">
+<link rel="alternate" hreflang="es" href="https://ritvo.app/validar-lista-m3u.html">
+<link rel="alternate" hreflang="en" href="https://ritvo.app/check-m3u-playlist.html">
+<link rel="stylesheet" href="sala/base.css">
+<link rel="stylesheet" href="sala/guias.css">
+<link rel="icon" href="beta-assets/app-icon-192.png">
+<meta property="og:title" content="Validar una lista M3U online sin subirla · Ritvo">
+<meta property="og:description" content="Revisa la estructura de tu lista IPTV gratis. El análisis se hace en este navegador, sin subir el texto ni abrir los enlaces de los canales.">
+<meta property="og:url" content="https://ritvo.app/validar-lista-m3u.html">
+<meta property="og:image" content="https://ritvo.app/beta-assets/og-home.jpg">
+<meta property="og:type" content="website">
+<script defer src="tools.js"></script>
+<!--datos--><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ritvo.app/#org", "name": "Ritvo", "url": "https://ritvo.app/", "logo": "https://ritvo.app/beta-assets/app-icon-192.png"}, {"@type": "WebPage", "@id": "https://ritvo.app/validar-lista-m3u.html", "name": "Validar una lista M3U online sin subirla", "inLanguage": "es", "dateModified": "2026-12-23", "about": {"@id": "https://ritvo.app/#app"}, "publisher": {"@id": "https://ritvo.app/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ritvo", "item": "https://ritvo.app/"}, {"@type": "ListItem", "position": 2, "name": "Validar una lista M3U online sin subirla", "item": "https://ritvo.app/validar-lista-m3u.html"}]}]}</script><!--/datos-->
+</head>
+<body class="tools">
+<a class="salto" href="#main">Saltar al contenido</a>
+<header class="barra"><a class="marca" href="./" aria-label="Ritvo">ri<b>tv</b>o<b>.</b></a>
+<nav><a href="#more">Guías y herramientas</a>
+<a href="check-m3u-playlist.html" hreflang="en" lang="en">English</a>
+<a class="boton" href="beta.html?via=m3u">Probar la beta</a></nav>
+</header>
+<main id="main">
+<section class="intro">
+<div><h1>Comprueba tu <span>lista M3U.</span></h1>
+<p class="summary">Revisa la estructura de tu lista IPTV gratis. El análisis se hace en este navegador, sin subir el texto ni abrir los enlaces de los canales.</p></div>
+<div class="console">
+<noscript>Activa JavaScript para usar esta herramienta.</noscript>
+<label for="playlist">Lista M3U de canales</label>
+<textarea id="playlist" maxlength="5000000" spellcheck="false" autocomplete="off" autocapitalize="none" placeholder="#EXTM3U&#10;#EXTINF:-1,Sport&#10;https://example.org/live"></textarea>
+<div class="row"><button id="check" class="primary">Comprobar</button><button id="clear">Borrar</button></div>
+<p class="note">Sustituye claves y usuarios por datos ficticios antes de pegar. Máximo 5 millones de caracteres.</p>
+<p id="feedback" class="feedback" role="status"></p>
+</div>
+</section>
+<section class="reading"><h2>Qué comprueba</h2>
+<div><p>Busca la cabecera <strong>#EXTM3U</strong>, una línea <strong>#EXTINF</strong> con el nombre de cada canal y una dirección HTTP o HTTPS debajo. Si falta algo, revisa las líneas indicadas.</p></div></section>
+<section class="reading"><h2>Cómo corregir una entrada</h2>
+<div><p>Si aparecen dos líneas #EXTINF seguidas, falta el enlace del primer canal. Si solo tienes una dirección para descargar la lista, abre el archivo como texto y copia su contenido aquí.</p></div></section>
+<section class="reading"><h2>Qué queda fuera</h2>
+<div><p>Una lista bien escrita puede contener enlaces caducados. Esta prueba no comprueba tu suscripción, el formato del vídeo ni la disponibilidad de cada canal. Los manifiestos HLS de una sola emisión son distintos de las listas de canales.</p></div></section>
+
+<section class="invite"><div><h2>Prueba Ritvo en TestFlight</h2>
+<p>Sigue a tus equipos y encuentra los partidos en tu propia lista IPTV. Ritvo no incluye canales ni emisiones.</p></div>
+<a class="boton" href="beta.html?via=m3u">Apúntate a la beta</a></section>
+<nav class="related" id="more" aria-label="Guías y herramientas">
+<a href="reproductor-iptv-iphone-apple-tv.html">Reproductor IPTV para iPhone y Apple TV</a>
+<a href="marcador-con-retardo.html">Marcador con retardo</a>
+<a href="ver-varios-partidos-apple-tv.html">Ver varios partidos en Apple TV</a>
+<a href="evitar-spoilers-futbol.html">Evitar spoilers al ver fútbol</a>
+<a href="alternativas-uhf-iptvx-tivimate.html">Alternativas a UHF, IPTVX y TiviMate</a>
+</nav>
+</main>
+<footer class="final-pagina"><nav aria-label="Pie de página"><a href="./">Ritvo</a><a href="soporte.html">Soporte</a><a href="privacidad.html">Privacidad</a></nav><p>Ritvo no incluye canales, listas ni emisiones.</p></footer>
+</body>
+</html>

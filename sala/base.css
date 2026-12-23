@@ -1,0 +1,82 @@
+/* Sistema común de ritvo.app: una habitación a oscuras con dos luces,
+   la lámpara (ámbar) y la pantalla (violeta). */
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{
+  color-scheme:dark;
+  --negro:#07060b;--pared:#120a22;--crema:#ffe9c2;--ambar:#ffc882;--violeta:#8e36fc;--lila:#c3a2ff;--tinta:#f4effa;--gris:#aaa4b8;--linea:rgba(255,255,255,.12);
+  --texto:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
+  --suave:cubic-bezier(.22,1,.36,1);--muelle:cubic-bezier(.3,1.36,.5,1);
+  --borde:max(20px,calc((100vw - 1180px)/2));
+}
+*{box-sizing:border-box}
+html,main{overflow-x:clip}
+html{background:var(--negro);-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--negro);color:var(--tinta);font:17px/1.5 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,figure,ul,ol{margin:0;padding:0}
+ul{list-style:none}
+img,svg,canvas{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--lila);outline-offset:4px;border-radius:8px}
+[hidden]{display:none!important}
+.salto{position:fixed;left:12px;top:-80px;z-index:50;padding:12px 18px;border-radius:12px;background:#fff;color:#120a22}
+.salto:focus{top:12px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Marca: la palabra de siempre, solo iluminada */
+.marca{font:800 30px/1 ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;color:#fff}
+.marca b{font-weight:800;color:#b98cff}
+
+/* Barra */
+.barra{position:fixed;inset:0 0 auto;z-index:20;height:64px;padding:0 var(--borde);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.barra::before{content:"";position:absolute;inset:0 0 -14px;z-index:-1;pointer-events:none;background:linear-gradient(#07060b,#07060b 68%,rgba(7,6,11,.72) 78%,transparent)}
+.barra nav{display:flex;align-items:center;gap:20px;font-size:15px}
+.barra nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#d8d2e4}
+.barra nav a:hover{color:#fff}
+.barra .boton{min-height:38px;padding:8px 16px;font-size:15px;color:#fff}
+
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 30px;border-radius:99px;background:var(--violeta);color:#fff;font-weight:700;font-size:18px;line-height:1.2;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 44px rgba(142,54,252,.42);transition:transform .25s var(--suave),background .2s}
+.boton:hover{background:#9b4bff}
+.boton:active{transform:scale(.97)}
+
+/* Titulares: violeta en la sombra, crema cuando les da la luz */
+.luz{position:relative;font:900 clamp(38px,10.6vw,92px)/.98 Archivo,"Arial Black",sans-serif;letter-spacing:-.025em;text-wrap:balance;color:transparent;background:linear-gradient(100deg,#b391ff,#8460d8 55%,#5b3fa6);-webkit-background-clip:text;background-clip:text;padding-bottom:.09em;margin-bottom:-.09em}
+.luz::after{content:attr(data-t);position:absolute;inset:0;white-space:pre-line;text-wrap:inherit;text-align:inherit;background:radial-gradient(circle farthest-side at var(--x,88%) var(--y,110%),#fffaf0 0%,#ffedc6 28%,#f4cf9c 52%,#cfa6cf 76%,#a583ee 100%);-webkit-background-clip:text;background-clip:text;opacity:1;transition:opacity .9s ease-out}
+.js .luz:not(.on)::after{opacity:0}
+.entrada{color:#cdc6da;font-size:clamp(18px,2.2vw,22px);line-height:1.42;max-width:34ch;text-wrap:pretty}
+.nota{color:var(--gris);font-size:15px;line-height:1.45}
+.sello{display:inline-block;vertical-align:.12em;margin-left:.45em;padding:.2em .6em;border-radius:99px;background:rgba(142,54,252,.28);box-shadow:inset 0 0 0 1px rgba(195,162,255,.4);color:#e2d2ff;font-size:13px;font-weight:700;letter-spacing:.02em}
+.sello.junto{margin-left:0}
+
+/* Lámpara (la del onboarding). --u es la unidad: mide 292 u de alto; left/top es su pie */
+.lampara{position:absolute;width:0;height:0}
+.lampara i{position:absolute;display:block;pointer-events:none}
+.lampara .luces{position:absolute;left:0;top:0;transition:opacity .45s ease-out}
+.bruma{left:calc(-300*var(--u));top:calc(-560*var(--u));width:calc(600*var(--u));height:calc(600*var(--u));background:radial-gradient(closest-side,rgba(255,200,130,.34),rgba(255,200,130,.27) 16%,rgba(255,200,130,.19) 34%,rgba(255,200,130,.12) 52%,rgba(255,200,130,.06) 70%,rgba(255,200,130,.02) 86%,transparent)}
+.cono{left:calc(-190*var(--u));top:calc(-248*var(--u));width:calc(380*var(--u));height:calc(262*var(--u));background:conic-gradient(from 146deg at 50% 0,rgba(255,205,140,0) 0deg,rgba(255,205,140,.04) 6deg,rgba(255,205,140,.1) 13deg,rgba(255,205,140,.17) 21deg,rgba(255,205,140,.21) 29deg,rgba(255,205,140,.22) 34deg,rgba(255,205,140,.21) 39deg,rgba(255,205,140,.17) 47deg,rgba(255,205,140,.1) 55deg,rgba(255,205,140,.04) 62deg,rgba(255,205,140,0) 68deg);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.charco{left:calc(-260*var(--u));top:calc(-22*var(--u));width:calc(520*var(--u));height:calc(76*var(--u));clip-path:inset(calc(22*var(--u)) 0 0 0);background:radial-gradient(closest-side,rgba(255,200,130,.4),rgba(255,200,130,.3) 18%,rgba(255,200,130,.2) 36%,rgba(255,200,130,.12) 54%,rgba(255,200,130,.05) 74%,transparent)}
+.brillo{left:calc(-95*var(--u));top:calc(-355*var(--u));width:calc(190*var(--u));height:calc(170*var(--u));background:radial-gradient(closest-side,rgba(255,214,150,.55),rgba(255,214,150,.42) 18%,rgba(255,214,150,.28) 36%,rgba(255,214,150,.16) 55%,rgba(255,214,150,.06) 76%,transparent)}
+.palo{left:calc(-1.5*var(--u));top:calc(-250*var(--u));width:calc(3*var(--u));height:calc(248*var(--u));border-radius:2px;background:linear-gradient(#e2bb7c,#9a7745 22%,#5a452a 60%,#3a2d1c);transition:filter .4s}
+.pantallita{left:calc(-36*var(--u));top:calc(-292*var(--u));width:calc(72*var(--u));height:calc(46*var(--u));clip-path:polygon(17% 0,83% 0,100% 100%,0 100%);transition:filter .4s;background:repeating-linear-gradient(90deg,rgba(120,70,20,.08) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 72%,#fff5d6,#ffe5ad 32%,#f7cb7c 66%,#dda55a)}
+.pie{left:calc(-20*var(--u));top:calc(-5*var(--u));width:calc(40*var(--u));height:calc(10*var(--u));border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#9a7c4d,#3c2f1d 72%)}
+.cordon{left:calc(25*var(--u));top:calc(-247*var(--u));width:max(1px,calc(1.5*var(--u)));height:calc(32*var(--u));background:linear-gradient(#caa56a,#8d6f43);transform-origin:50% 0}
+.cordon::after{content:"";position:absolute;left:calc(-2.25*var(--u));top:calc(31*var(--u));width:calc(6*var(--u));height:calc(8*var(--u));border-radius:3px 3px 4px 4px;background:radial-gradient(circle at 35% 30%,#f0d9a8,#b08a52 70%)}
+.lampara.tira .cordon{animation:tira .5s var(--suave)}
+@keyframes tira{30%{transform:scaleY(1.34)}}
+.lampara button{position:absolute;left:calc(-48*var(--u));top:calc(-302*var(--u));width:calc(96*var(--u));height:calc(306*var(--u));border-radius:24px}
+.suelo{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(190,160,255,.16) 22%,rgba(255,220,180,.24) 72%,transparent)}
+
+/* Pie de página */
+.final-pagina{position:relative;padding:40px var(--borde) 44px;border-top:1px solid var(--linea);color:var(--gris);font-size:15px}
+.final-pagina nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:20px}
+.final-pagina nav a{display:inline-flex;align-items:center;min-height:44px;color:#d8d2e4;text-decoration:none}
+.final-pagina nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.final-pagina p{max-width:70ch}
+
+@media(max-width:600px){.barra nav{gap:14px}.boton{width:100%}.barra .boton{width:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.final-pagina nav button{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;color:inherit;font:inherit;cursor:pointer}.final-pagina nav button[hidden]{display:none}
+/* Distintivo oficial de Apple «Descárgalo en el App Store»: sin tocar, como pide Apple */
+.insignia{display:inline-block;line-height:0;border-radius:9px}.insignia img{display:block;height:56px;width:auto}.barra .insignia img{height:40px}
+.insignia:focus-visible{outline:3px solid var(--violeta);outline-offset:4px}

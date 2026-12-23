@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#07060b">
+<meta name="color-scheme" content="dark">
+<title>Check an M3U playlist online without uploading it · Ritvo</title>
+<meta name="description" content="Check the structure of an IPTV playlist for free. Everything runs in your browser without uploading text or opening channel links.">
+<link rel="canonical" href="https://ritvo.app/check-m3u-playlist.html">
+<link rel="alternate" hreflang="es" href="https://ritvo.app/validar-lista-m3u.html">
+<link rel="alternate" hreflang="en" href="https://ritvo.app/check-m3u-playlist.html">
+<link rel="stylesheet" href="sala/base.css">
+<link rel="stylesheet" href="sala/guias.css">
+<link rel="icon" href="beta-assets/app-icon-192.png">
+<meta property="og:title" content="Check an M3U playlist online without uploading it · Ritvo">
+<meta property="og:description" content="Check the structure of an IPTV playlist for free. Everything runs in your browser without uploading text or opening channel links.">
+<meta property="og:url" content="https://ritvo.app/check-m3u-playlist.html">
+<meta property="og:image" content="https://ritvo.app/beta-assets/og-beta-en.jpg">
+<meta property="og:type" content="website">
+<script defer src="tools.js"></script>
+<!--datos--><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ritvo.app/#org", "name": "Ritvo", "url": "https://ritvo.app/", "logo": "https://ritvo.app/beta-assets/app-icon-192.png"}, {"@type": "WebPage", "@id": "https://ritvo.app/check-m3u-playlist.html", "name": "Check an M3U playlist online without uploading it", "inLanguage": "en", "dateModified": "2026-12-23", "about": {"@id": "https://ritvo.app/#app"}, "publisher": {"@id": "https://ritvo.app/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ritvo", "item": "https://ritvo.app/beta-en.html"}, {"@type": "ListItem", "position": 2, "name": "Check an M3U playlist online without uploading it", "item": "https://ritvo.app/check-m3u-playlist.html"}]}]}</script><!--/datos-->
+</head>
+<body class="tools">
+<a class="salto" href="#main">Skip to content</a>
+<header class="barra"><a class="marca" href="beta-en.html" aria-label="Ritvo">ri<b>tv</b>o<b>.</b></a>
+<nav><a href="#more">Guides and tools</a>
+<a href="validar-lista-m3u.html" hreflang="es" lang="es">Español</a>
+<a class="boton" href="beta-en.html?via=m3u">Join the beta</a></nav>
+</header>
+<main id="main">
+<section class="intro">
+<div><h1>Check your <span>M3U playlist.</span></h1>
+<p class="summary">Check the structure of an IPTV playlist for free. Everything runs in your browser without uploading text or opening channel links.</p></div>
+<div class="console">
+<noscript>Enable JavaScript to use this tool.</noscript>
+<label for="playlist">M3U channel playlist</label>
+<textarea id="playlist" maxlength="5000000" spellcheck="false" autocomplete="off" autocapitalize="none" placeholder="#EXTM3U&#10;#EXTINF:-1,Sport&#10;https://example.org/live"></textarea>
+<div class="row"><button id="check" class="primary">Check</button><button id="clear">Clear</button></div>
+<p class="note">Replace passwords and usernames with dummy values before pasting. Limit 5 million characters.</p>
+<p id="feedback" class="feedback" role="status"></p>
+</div>
+</section>
+<section class="reading"><h2>What gets checked</h2>
+<div><p>Look for the <strong>#EXTM3U</strong> header, an <strong>#EXTINF</strong> line with each channel name and an HTTP or HTTPS address below it. Check the line numbers shown for missing entries.</p></div></section>
+<section class="reading"><h2>Fixing an entry</h2>
+<div><p>Two consecutive #EXTINF lines mean the first channel is missing a URL. If you only have a playlist download link, open the file as text and copy the contents here.</p></div></section>
+<section class="reading"><h2>What the check leaves out</h2>
+<div><p>A valid playlist can contain expired links. This check cannot confirm your subscription, video formats or channel availability. Single-stream HLS manifests are different from channel playlists.</p></div></section>
+
+<section class="invite"><div><h2>Try Ritvo on TestFlight</h2>
+<p>Follow your teams and find games in your own IPTV playlist. Ritvo doesn’t supply channels or streams.</p></div>
+<a class="boton" href="beta-en.html?via=m3u">Join the beta</a></section>
+<nav class="related" id="more" aria-label="Guides and tools">
+<a href="iptv-player-iphone-apple-tv.html">IPTV player for iPhone and Apple TV</a>
+<a href="delayed-scoreboard.html">Delayed scoreboard</a>
+<a href="watch-multiple-games-apple-tv.html">Watch multiple games on Apple TV</a>
+<a href="avoid-football-spoilers.html">Avoid football spoilers</a>
+<a href="uhf-iptvx-tivimate-alternatives.html">UHF, IPTVX and TiviMate alternatives</a>
+</nav>
+</main>
+<footer class="final-pagina"><nav aria-label="Footer"><a href="beta-en.html">Ritvo</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav><p>Ritvo includes no channels, playlists or broadcasts.</p></footer>
+</body>
+</html>
