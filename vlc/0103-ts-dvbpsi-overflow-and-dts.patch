@@ -1,0 +1,72 @@
+From 52b0822cecb2295abaad568180bfbf0a8030c145 Mon Sep 17 00:00:00 2001
+From: Ritvo <ritvo@localhost>
+Date: Thu, 17 Dec 2026 22:23:57 +0100
+Subject: [PATCH] ts: fix a heap overflow in libdvbpsi and the sound of DTS
+ channels
+
+libdvbpsi: a section with a length over 4093 was kept half read, and every
+later packet of that PID wrote 3 more bytes past its buffer.
+
+Stream type 0x82 without a registration is DTS, as FFmpeg writes it; VLC
+took it for SCTE-27 subtitles, which fed DTS audio to that code.
+---
+ ...ush-drop-a-section-with-a-wrong-length.patch | 17 +++++++++++++++++
+ contrib/src/dvbpsi/rules.mak                    |  1 +
+ modules/demux/mpeg/ts_psi.c                     |  8 +++-----
+ 3 files changed, 21 insertions(+), 5 deletions(-)
+ create mode 100644 contrib/src/dvbpsi/0005-dvbpsi_packet_push-drop-a-section-with-a-wrong-length.patch
+
+diff --git a/contrib/src/dvbpsi/0005-dvbpsi_packet_push-drop-a-section-with-a-wrong-length.patch b/contrib/src/dvbpsi/0005-dvbpsi_packet_push-drop-a-section-with-a-wrong-length.patch
+new file mode 100644
+index 0000000..9720142
+--- /dev/null
++++ b/contrib/src/dvbpsi/0005-dvbpsi_packet_push-drop-a-section-with-a-wrong-length.patch
+@@ -0,0 +1,17 @@
++diff --git a/src/dvbpsi.c b/src/dvbpsi.c
++index 13cf91e..eb15953 100644
++--- a/src/dvbpsi.c
+++++ b/src/dvbpsi.c
++@@ -395,7 +395,12 @@ bool dvbpsi_packet_push(dvbpsi_t *p_dvbpsi, uint8_t* p_data)
++                 p_section->i_length = ((uint16_t)(p_section->p_data[1] & 0xf)) << 8
++                                        | p_section->p_data[2];
++                 if(p_section->i_length > 4093)
+++                {
+++                    /* Drop it: kept, every packet would append 3 more bytes */
+++                    dvbpsi_DeletePSISections(p_section);
+++                    p_decoder->p_current_section = NULL;
++                     return false;
+++                }
++                 p_decoder->i_need = p_section->i_length;
++                 /* Header is complete */
++                 p_decoder->b_complete_header = true;
+diff --git a/contrib/src/dvbpsi/rules.mak b/contrib/src/dvbpsi/rules.mak
+index c99b031..c46efc3 100644
+--- a/contrib/src/dvbpsi/rules.mak
++++ b/contrib/src/dvbpsi/rules.mak
+@@ -25,6 +25,7 @@ libdvbpsi: libdvbpsi-$(DVBPSI_VERSION).tar.bz2 .sum-dvbpsi
+ 	$(APPLY) $(SRC)/dvbpsi/0002-dvbpsi_packet_push-check-adaptation-field-length.patch
+ 	$(APPLY) $(SRC)/dvbpsi/0003-dvbpsi_packet_push-check-section-pointers-field.patch
+ 	$(APPLY) $(SRC)/dvbpsi/0004-dvbpsi_packet_push-check-section-length.patch
++	$(APPLY) $(SRC)/dvbpsi/0005-dvbpsi_packet_push-drop-a-section-with-a-wrong-length.patch
+ 	$(MOVE)
+ 
+ .dvbpsi: libdvbpsi
+diff --git a/modules/demux/mpeg/ts_psi.c b/modules/demux/mpeg/ts_psi.c
+index ebb4b72..74fa165 100644
+--- a/modules/demux/mpeg/ts_psi.c
++++ b/modules/demux/mpeg/ts_psi.c
+@@ -1446,11 +1446,9 @@ static void PIDFillFormat( demux_t *p_demux, ts_stream_t *p_pes,
+     case 0x81:  /* A52 (audio) */
+         es_format_Change( fmt, AUDIO_ES, VLC_CODEC_A52 );
+         break;
+-    case 0x82:  /* SCTE-27 (sub) */
+-        es_format_Change( fmt, SPU_ES, VLC_CODEC_SCTE_27 );
+-        *p_datatype = TS_TRANSPORT_SECTIONS;
+-        ts_sections_processor_Add( p_demux, &p_pes->p_sections_proc, 0xC6, 0x00,
+-                                   SCTE27_Section_Callback, p_pes );
++    case 0x82:  /* DTS (audio), as FFmpeg writes it without a registration.
++                   SCTE-27 subtitles share the number and are not read */
++        es_format_Change( fmt, AUDIO_ES, VLC_CODEC_DTS );
+         break;
+     case 0x84:  /* SDDS (audio) */
+         es_format_Change( fmt, AUDIO_ES, VLC_CODEC_SDDS );

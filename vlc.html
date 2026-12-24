@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VLC en Ritvo · Código y cambios</title>
+  <meta name="description" content="Qué versión de VLC usa Ritvo, qué cambia y cómo compilarla.">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <header>
+    <a class="wordmark" href="index.html">Ritvo<span>.</span></a>
+    <nav><a href="soporte.html">Soporte</a></nav>
+  </header>
+
+  <h1>VLC en Ritvo</h1>
+  <p>Ritvo usa VLCKit 3.7.5 (libVLC 3.0.24) como segundo motor de reproducción. © VideoLAN y sus autores, con licencia <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">GNU LGPL 2.1 o posterior</a>. Va como biblioteca dinámica, separada del código de Ritvo.</p>
+
+  <h2>Código original</h2>
+  <ul>
+    <li><a href="https://code.videolan.org/videolan/VLCKit/-/tree/3.7.5">VLCKit 3.7.5</a>, revisión a213fd11</li>
+    <li><a href="https://code.videolan.org/videolan/vlc/-/commit/6de05adc">libVLC</a>, revisión 6de05adc</li>
+  </ul>
+
+  <h2>Qué cambia Ritvo</h2>
+  <p>Quita las piezas con licencia GPL:</p>
+  <ul>
+    <li><a href="vlc/0100-leave-out-gpl-modules.patch">Módulos que Ritvo no usa</a>: envolvente simulado, mezcla a mono, interfaz vacía, giro con el sensor, registro del sistema y emisión por red.</li>
+    <li><a href="vlc/0101-leave-out-yadif.patch">Desentrelazado yadif</a>.</li>
+    <li><a href="vlc/0102-ffmpeg-leave-out-gpl-aarch64.patch">Dos aceleraciones de FFmpeg</a>, sustituidas por su versión en C.</li>
+    <li>La biblioteca zvbi. Los subtítulos de teletexto usan el lector propio de VLC.</li>
+  </ul>
+  <p>Y corrige <a href="vlc/0103-ts-dvbpsi-overflow-and-dts.patch">un cierre inesperado y la falta de sonido en canales con audio DTS</a>.</p>
+  <p>No incluye libaom, libupnp, librist ni libarchive.</p>
+
+  <h2>Compilarla</h2>
+  <p>Con un Mac y Xcode, este <a href="vlc/build_vlckit.sh">guion</a> descarga el código de VideoLAN, aplica los cambios y crea la biblioteca. Guarda el guion en una carpeta <code>Scripts</code> y los parches en <code>Scripts/vlckit</code>. La instalación de una versión modificada depende de la firma del sistema.</p>
+
+  <h2>Oferta de código fuente</h2>
+  <p>Durante tres años desde la distribución de cada versión puedes pedir sin coste el código fuente completo correspondiente de VLC, con los cambios, los guiones de compilación y los materiales necesarios para volver a enlazar Ritvo según la sección 6(a) de la LGPL 2.1. Indica la versión de Ritvo y la plataforma al escribir a <a href="mailto:soporte@ritvo.app">soporte@ritvo.app</a>.</p>
+
+  <footer>Ritvo · <a href="soporte.html">Soporte</a></footer>
+</main>
+</body>
+</html>
